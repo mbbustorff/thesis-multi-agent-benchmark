@@ -1,0 +1,15 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+dist/
+build/
+*.egg-info/
+
+# IDE & Logs
+.vscode/
+.DS_Store
+outputs/
+*.log
+wandb/
