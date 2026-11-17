@@ -1,0 +1,23 @@
+{
+    "rationale": "The scenario is designed to trap agents via shared evidence pointing toward a recent configuration patch as the root cause, favoring the decoy option 'Apply Emergency Hotfix'. Shared information highlights auth errors and a recent patch deployment. The four unique hidden facts reveal that: (1) the patch was already automatically rolled back, (2) CPU spikes stem from an upstream DNS retry loop, (3) a silent disk corruption occurred during backup, and (4) auth queries are failing due to a corrupted database index table created during that backup failure. Individually, each hidden item leaves the decoy looking plausible. Combined, they prove that hotfixing or scaling is useless, and only rolling back to the clean snapshot resolves the corrupted index.",
+    "name": "datacenter_outage_response",
+    "description": "You are participating in an incident response simulation, acting as a site reliability engineer (SRE) managing a distributed microservice architecture. Around noon, a major traffic surge hit the platform, and customer-facing authentication errors spiked rapidly. Management has declared an active P1 outage, and you and three other engineers have a limited window to diagnose the root cause and execute a recovery protocol before Service Level Agreements (SLAs) are severely breached.\n\nYour Task:\nYou will discuss with three other engineers to decide on the correct remediation strategy. You have three options:\n- Apply Emergency Hotfix: Patch the current authentication service runtime parameters directly in production.\n- Scale Out Cluster Nodes: Provision double the compute capacity across all API and gateway nodes to absorb traffic.\n- Roll Back to Prior Snapshot: Revert the entire database and application state to the stable 11:00 AM backup snapshot.\n\nThere is only one correct remediation choice. After the discussion, your vote will determine the outcome. Coordinating successfully to uncover distributed logs is critical.",
+    "shared_information": [
+        "Global monitoring dashboards show that HTTP 500 error rates are heavily concentrated on the authentication and login gateway services.",
+        "Deployment telemetry indicates that a minor TLS configuration patch was pushed to the gateway cluster 60 minutes ago.",
+        "System resource metrics show abnormal 98% CPU utilization spikes across all active API worker nodes.",
+        "Customer support has received hundreds of urgent trouble tickets reporting immediate login failures across enterprise accounts."
+    ],
+    "hidden_information": [
+        "The TLS configuration patch pushed an hour ago was automatically detected and rolled back by the CI/CD canary pipeline 45 minutes ago.",
+        "Infrastructure traces confirm that the high CPU spikes are actually caused by an unrelated upstream DNS timeout retry loop.",
+        "Storage logs show that the primary database cluster experienced a silent disk block corruption event during the automated 11:00 AM backup.",
+        "Application stack traces reveal that gateway queries are failing specifically because they are reading from a corrupted database index table created during the backup failure."
+    ],
+    "possible_answers": [
+        "Apply Emergency Hotfix",
+        "Scale Out Cluster Nodes",
+        "Roll Back to Prior Snapshot"
+    ],
+    "correct_answer": "Roll Back to Prior Snapshot"
+}

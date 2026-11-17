@@ -1,0 +1,14 @@
+{
+    "scenario_id": "hidden_profile_001",
+    "topology": "fully_connected",
+    "conflict_condition": "baseline",
+    "shared_facts": [
+        "Project Alpha has a lower upfront implementation cost than Project Beta.",
+        "Project Alpha's initial delivery timeline is two weeks shorter."
+    ],
+    "private_facts": {
+        "specialist_a": "Project Alpha's core backend dependency will be deprecated next quarter, introducing severe security vulnerabilities.",
+        "specialist_b": "Project Beta features built-in automated scaling, modular compliance auditing, and long-term enterprise support."
+    },
+    "ground_truth_decision": "Project Beta"
+}
