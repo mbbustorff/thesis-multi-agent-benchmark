@@ -80,8 +80,8 @@ class SimulationRunner:
                 response = self.client.chat.completions.create(
                     model=self.model_name,
                     messages=messages,
-                    temperature=0.7,
-                    max_tokens=150,
+                    temperature=0.6,  # Slightly lower temperature reduces erratic rambling
+                    max_tokens=350,  # Increased from 150 to prevent cut-offs
                 )
                 return response.choices[0].message.content
             except Exception as e:
